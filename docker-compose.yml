@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: caloriecam-fastapi:latest
+    ports:
+      - "5050:5050"
+    env_file:
+      - backend/.env
+    volumes:
+      # Mount credentials file if you prefer not to bake it into the image
+      - ./backend/gcloud-service-account.json:/app/gcloud-service-account.json:ro
+    restart: unless-stopped
